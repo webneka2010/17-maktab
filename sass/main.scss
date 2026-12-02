@@ -1,0 +1,75 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+  text-decoration: none;
+  scroll-behavior: smooth;
+}
+
+@import './all.block/variables';
+@import './all.block/mixin';
+body {
+  overflow-x: hidden;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  position: relative;
+}
+
+.qalpoq {
+  position: absolute;
+  z-index: -5;
+  // sarlavhalar yoniga joylashadi ("Biz haqimizda" chap tomoni)
+  top: 895px;
+  left: 8%;
+  max-width: 160px;
+  rotate: -18deg;
+  // 1200px dan kichik ekranlarda matn ustiga chiqib qolmasligi uchun yashiramiz
+  @include laptop {
+    display: none;
+  }
+}
+
+.qalpoq2 {
+  // "O'qituvchilar" sarlavhasining o'ng tomoni
+  top: 1835px;
+  left: auto;
+  right: 8%;
+  rotate: 18deg;
+}
+
+img,
+iframe {
+  max-width: 100%;
+}
+
+.container {
+  max-width: 1340px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0px 20px;
+  @include mobile {
+    padding: 0px 15px;
+  }
+}
+
+.sections {
+  text-align: center;
+  opacity: 0;
+  transform: translateY(100px);
+  transition:
+    opacity 0.8s ease,
+    transform 1s ease;
+}
+
+.sections.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@import './all.block/navbar';
+@import './all.block/hero';
+@import './all.block/about';
+@import './all.block/teachers';
+@import './all.block/news';
+@import './all.block/location';
+@import './all.block/footer';

@@ -1,0 +1,66 @@
+// Saytning asl (boshlang'ich) matn va rasmlari. Admin panel shu qiymatlarni ko'rsatadi,
+// bazada o'zgartirilgan qiymat bo'lsa o'sha ishlatiladi.
+const DEFAULT_CONTENT = {
+  "site.title": "Angren 39 - maktab",
+  "nav.menu1": "Uy",
+  "nav.menu2": "Biz haqimizda",
+  "nav.menu3": "Ustozlar",
+  "nav.menu4": "Lokatsiya",
+  "nav.menu5": "Ma'lumot",
+  "nav.button": "Kirish",
+  "hero.title": "Angren Shahar",
+  "hero.text": "39 - \"Umumta'lim maktabi\"",
+  "about.title": "Biz haqimizda",
+  "about.text": "Angren shahridagi 39-sonli umumiy o‘rta ta’lim maktabi 1996-yilda tashkil etilgan bo‘lib, bugungi kunda zamonaviy va faol ta’lim maskanlaridan biri hisoblanadi. Maktab Hakkarman Yangi Jigariston MFY hududida joylashgan bo‘lib, 1,2 gektar maydonni egallaydi. Ta’lim jarayoni o‘zbek va tojik tillarida olib boriladi. Hozirda maktabda 1287 nafar o‘quvchi tahsil oladi va ularga 88 nafar pedagog ta’lim-tarbiya bermoqda. Maktabda zamonaviy fan xonalari, kompyuter sinflari, kutubxona, sport zali, faollar zali hamda 100 o‘rinli oshxona mavjud. O‘quvchilarning bo‘sh vaqtini mazmunli tashkil etishga e’tibor beriladi. Bizning asosiy maqsadimiz — o‘quvchilarga sifatli ta’lim berish, ularning bilim va qobiliyatlarini rivojlantirish hamda kelajak uchun munosib, bilimli va faol avlodni tarbiyalashdir.",
+  "teachers.title": "O'qituvchilar",
+  "news.title": "E'lonlar",
+  "location.title": "Lokatsiya",
+  "location.item1": ": + 998 (93) 123-45-67",
+  "location.item2": ": Toshkent vil.Angren shahar",
+  "location.item3": "39maktab@gmail.com",
+  "location.item4": ": + 998 (93) 123-45-67",
+  "footer.text": "Bilim, kelajak, muvaffaqiyat. Farzandingiz uchun ishonchli maktab.",
+  "footer.pagesTitle": "Sahifalar",
+  "footer.contactTitle": "Aloqa",
+  "footer.c1Label": "Qabul xonasi",
+  "footer.c1Value": "+998 93 123-45-67",
+  "footer.c2Label": "Manzil",
+  "footer.c2Value": "Angren,Xakkarman",
+  "footer.c3Label": "Ish vaqti",
+  "footer.c3Value": "Du–Sha, 08:00–17:00",
+  "footer.author": "Masharifov",
+  "nav.logo": "./icons/logo1.png",
+  "about.img": "./images/hero.jpg",
+  "location.map": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3011.6197518609124!2d70.0703933793457!3d40.98980650000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38afe944b410970f%3A0x9b238298ee46b92c!2s39maktab!5e0!3m2!1sru!2s!4v1790702771691!5m2!1sru!2s",
+  "footer.logo": "./icons/form-img.png",
+  "footer.instagram": "https://www.instagram.com/angren__39_maktab/",
+  "footer.telegram": "#",
+  "footer.youtube": "#",
+  "footer.facebook": "#",
+  "footer.authorLink": "https://www.instagram.com/mashar1fovv.n/",
+  "hero.bg": "./images/hero.jpg",
+  "teachers": [
+    {
+      "id": 1,
+      "img": "images/director.png",
+      "name": "Bahodirova Gulnoza Abdurasulovna",
+      "role": "Direktor",
+      "bio": "Bahodirova Gulnoza Abdurasulovna — 1991 yil 16 mart kuni Toshkent viloyati Angren shahrida tavallud topgan, oliy ma'lumotli, bilimli va mas'uliyatli rahbar. U 2013 yilda Toshkent viloyat davlat pedagogika institutini muvaffaqiyatli tamomlagan. Mehnat faoliyatini boshlang'ich sinf o'qituvchisi sifatida boshlab, o'z mehnatsevarligi va professionalligi bilan ajralib turgan. 2019 yildan boshlab Angren shahridagi 39-sonli umumiy o'rta ta'lim maktabiga direktorlik qilib, ta'lim sohasiga munosib hissa qo'shmoqda. Rus va ingliz tillarini bilishi uning bilim doirasini yanada kengaytirgan. O'zbek xalqining sara, tirishqoq va fidoyi vakillaridan biri sifatida hurmatga sazovordir."
+    },
+    {
+      "id": 2,
+      "img": "images/dilbar.png",
+      "name": "Zakirovna Dilbar Erkinbayevna",
+      "role": "Direktor.O'",
+      "bio": "Zakirova Dilbar Erkabayevna — 1972 yil 28 fevralda Toshkent viloyati Ohangaron tumanida tug'ilgan, milliy tarbiyaga sodiq, tajribali va bilimli rahbar. U 1994 yilda Toshkent viloyat davlat pedagogika institutini tamomlagan. Mehnat faoliyatini tarbiyachi sifatida boshlab, keyin boshlang'ich sinf o'qituvchisi, direktor o'rinbosari va direktor lavozimlarida samarali ishlagan. Rus tilini biladi. 2018 yildan buyon Angren shahridagi 39-sonli maktabda o'quv ishlari bo'yicha direktor o'rinbosari sifatida faoliyat yuritmoqda. Boy tajribasi, mas'uliyatliligi va mehnatsevarligi bilan hamkasblari orasida hurmatga sazovordir."
+    },
+    {
+      "id": 3,
+      "img": "images/zuxro.png",
+      "name": "Karabayeva Zuxra Asataliyevna",
+      "role": "Direktor.O'",
+      "bio": "Zuxra Asatilayevna Karabayeva — 1980 yilda Toshkent viloyati Angren shahrida tug'ilgan, milliy tarbiyaga sodiq, bilimli va mehnatsevar pedagog. U 2008 yilda Toshkent viloyat davlat pedagogika institutini tamomlagan. Mehnat faoliyatini tarbiyachi sifatida boshlab, keyinchalik tasviriy san'at va chizmachilik fani o'qituvchisi bo'lib ishlagan. 2017 yildan buyon 39-sonli maktabda ma'naviyat-ma'rifat ishlari bo'yicha direktor o'rinbosari lavozimida faoliyat yuritmoqda. Talabchan, kamtar, mas'uliyatli va hamkasblari bilan tez til topa oladigan, yosh avlod tarbiyasiga katta hissa qo'shayotgan fidoyi pedagogdir."
+    }
+  ],
+  "news": []
+};

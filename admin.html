@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel - 39 maktab</title>
+    <link rel="stylesheet" href="./css/admin.css" />
+  </head>
+
+  <body class="admin is-loading">
+    <div class="loader"><span class="loader__spin"></span></div>
+
+    <aside class="sidebar">
+      <div class="sidebar__top">
+        <img class="sidebar__logo" src="./icons/form-img.png" alt="39 maktab" />
+        <button class="sidebar__close" type="button" aria-label="Yopish">&times;</button>
+      </div>
+      <nav class="sidebar__menu">
+        <span class="sidebar__group">Asosiy</span>
+        <button class="sidebar__link active" data-page="dashboard" type="button">
+          <span class="sidebar__link__icon">&#9632;</span> Boshqaruv paneli
+        </button>
+        <button class="sidebar__link" data-page="requests" type="button">
+          <span class="sidebar__link__icon">&#9998;</span> Arizalar
+          <span class="sidebar__badge" data-badge></span>
+        </button>
+        <span class="sidebar__group">Sayt bo'limlari</span>
+        <div class="sidebar__sections"></div>
+        <span class="sidebar__group">Tizim</span>
+        <button class="sidebar__link" data-page="settings" type="button">
+          <span class="sidebar__link__icon">&#9881;</span> Ma'lumotlar ombori
+        </button>
+      </nav>
+      <div class="sidebar__bottom">
+        <a class="sidebar__site" href="index.html" target="_blank">Saytni ko'rish &#8599;</a>
+        <button class="sidebar__logout" type="button">Chiqish</button>
+      </div>
+    </aside>
+    <div class="sidebar__overlay"></div>
+
+    <div class="panel">
+      <header class="topbar">
+        <button class="topbar__ham" type="button" aria-label="Menyu">
+          <img src="./icons/hamburger.svg" alt="" />
+        </button>
+        <h1 class="topbar__title">Boshqaruv paneli</h1>
+        <div class="topbar__user">
+          <span class="topbar__user__avatar">A</span>
+          <span class="topbar__user__name" data-user-email>Administrator</span>
+        </div>
+      </header>
+
+      <div class="demo-banner" hidden>
+        <strong>DEMO rejim:</strong> backend hali ulanmagan, o'zgarishlar faqat shu brauzerda saqlanadi.
+        Ulash uchun <code>js/config.js</code> ni to'ldiring (QOLLANMA.md ga qarang).
+      </div>
+
+      <main class="content">
+        <!-- ===== Boshqaruv paneli ===== -->
+        <section class="page active" data-page="dashboard">
+          <div class="stats">
+            <div class="stats__card">
+              <span class="stats__card__label">O'qituvchilar</span>
+              <strong class="stats__card__value" data-stat="teachers">0</strong>
+            </div>
+            <div class="stats__card">
+              <span class="stats__card__label">E'lonlar</span>
+              <strong class="stats__card__value" data-stat="news">0</strong>
+            </div>
+            <div class="stats__card">
+              <span class="stats__card__label">Yangi arizalar</span>
+              <strong class="stats__card__value" data-stat="newRequests">0</strong>
+            </div>
+            <div class="stats__card">
+              <span class="stats__card__label">Jami arizalar</span>
+              <strong class="stats__card__value" data-stat="requests">0</strong>
+            </div>
+          </div>
+          <div class="box">
+            <div class="box__head">
+              <h2 class="box__title">Saytni tahrirlash</h2>
+            </div>
+            <div class="shortcuts"></div>
+          </div>
+          <div class="box">
+            <div class="box__head">
+              <h2 class="box__title">So'nggi arizalar</h2>
+              <button class="btn btn--ghost" data-go="requests" type="button">Hammasi</button>
+            </div>
+            <div class="table-wrap" data-list="latestRequests"></div>
+          </div>
+        </section>
+
+        <!-- ===== Arizalar ===== -->
+        <section class="page" data-page="requests">
+          <div class="box">
+            <div class="box__head">
+              <h2 class="box__title">Saytdan kelgan arizalar</h2>
+              <input class="search" type="search" placeholder="Qidirish..." data-search="requests" />
+            </div>
+            <div class="table-wrap" data-list="requests"></div>
+          </div>
+        </section>
+
+        <!-- Sayt bo'limlari (Asosiy ekran, Biz haqimizda, ...) admin.js orqali shu yerga chiziladi -->
+
+        <!-- ===== Ma'lumotlar ombori ===== -->
+        <section class="page" data-page="settings">
+          <div class="box">
+            <div class="box__head">
+              <h2 class="box__title">Ma'lumotlar qayerda saqlanadi?</h2>
+            </div>
+            <div class="storage-info"></div>
+          </div>
+          <div class="box">
+            <div class="box__head">
+              <h2 class="box__title">Zaxira nusxa</h2>
+            </div>
+            <p class="hint">
+              Saytning barcha matnlari, o'qituvchilar, e'lonlar va arizalarni bitta JSON faylga yuklab oling.
+              Kerak bo'lsa shu fayldan qayta tiklash mumkin.
+            </p>
+            <div class="actions">
+              <button class="btn" data-backup="export" type="button">Zaxirani yuklab olish</button>
+              <label class="btn btn--ghost">
+                Zaxiradan tiklash
+                <input type="file" accept="application/json" data-backup="import" hidden />
+              </label>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ===== Qo'shish / tahrirlash oynasi ===== -->
+    <div class="modal">
+      <form class="modal__box" novalidate>
+        <div class="modal__head">
+          <h3 class="modal__title">Qo'shish</h3>
+          <button class="modal__close" type="button" aria-label="Yopish">&times;</button>
+        </div>
+        <div class="modal__body"></div>
+        <div class="modal__foot">
+          <button class="btn btn--ghost" data-cancel type="button">Bekor qilish</button>
+          <button class="btn" type="submit">Saqlash</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="toast"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./js/config.js"></script>
+    <script src="./js/data.js"></script>
+    <script src="./js/defaults.js"></script>
+    <script src="./js/admin.js"></script>
+  </body>
+</html>

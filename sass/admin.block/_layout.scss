@@ -1,0 +1,258 @@
+body.admin {
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  background-color: $admin__bg;
+  color: $text__color;
+  min-height: 100vh;
+  overflow-x: hidden;
+  &.no-scroll {
+    overflow: hidden;
+  }
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+// ---------- Chap menyu ----------
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: $sidebar__width;
+  display: flex;
+  flex-direction: column;
+  padding: 25px 18px;
+  background-color: $admin__sidebar;
+  z-index: 50;
+  transition: transform 0.35s ease;
+  overflow-y: auto;
+  // planshet va telefonda menyu chapdan chiqib keladi
+  @include tablet {
+    transform: translateX(-100%);
+  }
+  @include mobile {
+    width: 82%;
+    max-width: 300px;
+  }
+  &.show {
+    transform: translateX(0);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.4);
+  }
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  &__logo {
+    max-width: 170px;
+    width: 100%;
+  }
+  &__close {
+    display: none;
+    background: none;
+    border: none;
+    color: $color__white;
+    font-size: 34px;
+    line-height: 1;
+    cursor: pointer;
+    @include tablet {
+      display: block;
+    }
+  }
+  &__menu {
+    display: flex;
+    flex-direction: column;
+    row-gap: 6px;
+    margin-top: 25px;
+  }
+  &__link {
+    display: flex;
+    align-items: center;
+    column-gap: 12px;
+    width: 100%;
+    padding: 13px 15px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 17px;
+    text-align: start;
+    cursor: pointer;
+    transition: 0.25s;
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: $color__white;
+    }
+    &.active {
+      background-color: $admin__accent;
+      color: $admin__sidebar;
+      font-weight: 600;
+    }
+    &__icon {
+      width: 20px;
+      text-align: center;
+    }
+  }
+  &__badge {
+    margin-left: auto;
+    min-width: 24px;
+    padding: 2px 7px;
+    border-radius: 20px;
+    background-color: $admin__danger;
+    color: $color__white;
+    font-size: 13px;
+    text-align: center;
+  }
+  &__bottom {
+    margin-top: auto;
+    padding-top: 25px;
+    display: flex;
+    flex-direction: column;
+    row-gap: 10px;
+  }
+  &__site {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 16px;
+    padding: 8px 15px;
+    &:hover {
+      color: $admin__accent;
+    }
+  }
+  &__logout {
+    padding: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 10px;
+    background: transparent;
+    color: $color__white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    &:hover {
+      background-color: $color__white;
+      color: $admin__sidebar;
+    }
+  }
+  &__overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(3, 31, 80, 0.5);
+    z-index: 40;
+    &.show {
+      @include tablet {
+        display: block;
+      }
+    }
+  }
+}
+
+// ---------- Asosiy qism ----------
+.panel {
+  margin-left: $sidebar__width;
+  min-height: 100vh;
+  @include tablet {
+    margin-left: 0;
+  }
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  column-gap: 15px;
+  min-height: 75px;
+  padding: 0 30px;
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid $admin__border;
+  @include tablet {
+    padding: 0 20px;
+    min-height: 65px;
+  }
+  @include mobile {
+    padding: 0 15px;
+  }
+  &__ham {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 30px;
+    @include tablet {
+      display: block;
+    }
+  }
+  &__title {
+    font-size: 26px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    @include mobile {
+      font-size: 20px;
+    }
+  }
+  &__user {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    column-gap: 10px;
+    &__avatar {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: $text__color;
+      color: $color__white;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    &__name {
+      font-size: 16px;
+      @include mobile {
+        display: none;
+      }
+    }
+  }
+}
+
+.content {
+  padding: 30px;
+  max-width: 1300px;
+  @include tablet {
+    padding: 20px;
+  }
+  @include mobile {
+    padding: 15px;
+  }
+}
+
+.page {
+  display: none;
+  &.active {
+    display: block;
+    animation: pageIn 0.3s ease;
+  }
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

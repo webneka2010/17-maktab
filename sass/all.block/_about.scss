@@ -1,0 +1,136 @@
+.Bg-about {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 100px;
+  @include tablet {
+    margin-top: 70px;
+  }
+  @include mobile {
+    margin-top: 60px;
+  }
+}
+
+.about {
+  text-align: center;
+  width: 100%;
+  &__title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    column-gap: 60px;
+    @include tablet {
+      column-gap: 40px;
+    }
+    @include mobile {
+      column-gap: 20px;
+    }
+    &__text {
+      color: $text__color;
+      font-size: 50px;
+      white-space: nowrap;
+      @include tablet {
+        font-size: 39px;
+      }
+      @include mobile {
+        font-size: 30px;
+      }
+      @include iphoneX {
+        font-size: 26px;
+      }
+      @include iphone5 {
+        font-size: 23px;
+      }
+    }
+    &__span {
+      max-width: 90px;
+      width: 100%;
+      height: 3px;
+      background-color: rgb(227, 227, 14);
+      @include tablet {
+        max-width: 80px;
+      }
+      @include mobile {
+        max-width: 60px;
+        height: 2px;
+      }
+      @include iphone5 {
+        max-width: 40px;
+      }
+    }
+  }
+  &__info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 80px;
+    margin-top: 80px;
+    text-align: start;
+    @include laptop {
+      column-gap: 40px;
+    }
+    // planshetdan boshlab matn tepada, rasm pastda
+    @include tablet {
+      flex-direction: column;
+      text-align: center;
+      margin-top: 50px;
+    }
+    @include mobile {
+      margin-top: 35px;
+    }
+    &__img {
+      flex: 0 0 45%;
+      max-width: 550px;
+      width: 100%;
+      border-radius: 10px;
+      height: 700px;
+      object-fit: cover;
+      cursor: pointer;
+      transition: 0.4s;
+      @include laptop {
+        height: 560px;
+      }
+      @include tablet {
+        flex: none;
+        margin-top: 35px;
+        max-width: 650px;
+        height: 420px;
+      }
+      @include mobile {
+        margin-top: 25px;
+        height: 280px;
+      }
+      @include iphoneX {
+        height: 240px;
+      }
+      @include iphone5 {
+        height: 210px;
+      }
+    }
+    &__img:hover {
+      border: 2px solid $text__color;
+      transform: scale(102%);
+      -webkit-box-shadow: -2px 7px 15px -5px rgba(0, 0, 0, 0.97);
+      box-shadow: -2px 7px 15px -5px rgba(0, 0, 0, 0.97);
+    }
+    &__text {
+      flex: 1 1 0;
+      min-width: 0;
+      color: $text__color;
+      font-size: 26px;
+      line-height: 1.45;
+      @include laptop {
+        font-size: 21px;
+      }
+      @include tablet {
+        font-size: 20px;
+      }
+      @include mobile {
+        font-size: 18px;
+      }
+      @include iphone5 {
+        font-size: 16px;
+      }
+    }
+  }
+}

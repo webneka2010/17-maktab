@@ -1,0 +1,273 @@
+// ---------- Yuklanish ----------
+.loader {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  place-items: center;
+  background-color: $admin__bg;
+  &__spin {
+    width: 46px;
+    height: 46px;
+    border: 4px solid $admin__border;
+    border-top-color: $text__color;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+}
+
+body.is-loading {
+  .loader {
+    display: grid;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.demo-banner {
+  margin: 20px 30px 0;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background-color: rgba(245, 184, 46, 0.18);
+  border: 1px solid rgba(245, 184, 46, 0.6);
+  font-size: 15px;
+  line-height: 1.5;
+  @include tablet {
+    margin: 15px 20px 0;
+  }
+  @include mobile {
+    margin: 12px 15px 0;
+    font-size: 14px;
+  }
+}
+
+code {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background-color: rgba(3, 31, 80, 0.08);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+}
+
+.sidebar__group {
+  margin: 18px 15px 6px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+  &:first-child {
+    margin-top: 0;
+  }
+}
+
+.sidebar__sections {
+  display: flex;
+  flex-direction: column;
+  row-gap: 6px;
+}
+
+.box + .box,
+.section-form + .box {
+  margin-top: 20px;
+  @include mobile {
+    margin-top: 15px;
+  }
+}
+
+.hint {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: $admin__muted;
+  a {
+    color: $text__color;
+    text-decoration: underline;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+  &--end {
+    justify-content: flex-end;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid $admin__border;
+  }
+  @include mobile {
+    .btn {
+      flex: 1 1 140px;
+    }
+  }
+}
+
+// ---------- Bosh sahifadagi tezkor havolalar ----------
+.shortcuts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+.shortcut {
+  display: flex;
+  flex-direction: column;
+  row-gap: 6px;
+  padding: 18px;
+  border: 1px solid $admin__border;
+  border-radius: 12px;
+  background-color: $color__white;
+  color: $text__color;
+  text-align: start;
+  cursor: pointer;
+  transition: 0.25s;
+  &:hover {
+    border-color: $text__color;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(3, 31, 80, 0.12);
+  }
+  &__title {
+    font-size: 17px;
+  }
+  &__desc {
+    font-size: 14px;
+    line-height: 1.4;
+    color: $admin__muted;
+  }
+}
+
+// ---------- Bo'lim formalari ----------
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 20px;
+  @include tabletMini {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .field {
+    grid-column: 1 / -1;
+    min-width: 0;
+    &--half {
+      grid-column: auto;
+      @include tabletMini {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+}
+
+.field__help {
+  font-size: 13px;
+  color: $admin__muted;
+  line-height: 1.4;
+}
+
+.image-field {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  @include mobile {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  &__preview {
+    flex-shrink: 0;
+    width: 200px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid $admin__border;
+    background-color: $admin__bg;
+    @include mobile {
+      width: 100%;
+      height: 170px;
+    }
+    &--logo {
+      object-fit: contain;
+      padding: 12px;
+    }
+    &--dark {
+      background-color: #0f1b4d;
+    }
+  }
+  &__controls {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: 10px;
+    .field__input {
+      font-size: 14px;
+    }
+    @include mobile {
+      align-items: stretch;
+    }
+  }
+}
+
+// ---------- Ma'lumotlar ombori ----------
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+  margin-bottom: 15px;
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: 6px;
+    padding: 14px;
+    border-radius: 10px;
+    background-color: $admin__bg;
+    span {
+      font-size: 13px;
+      color: $admin__muted;
+    }
+    strong {
+      font-size: 15px;
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
+// ---------- Tugma holatlari ----------
+.btn {
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+  &.is-busy {
+    opacity: 0.6;
+    pointer-events: none;
+    cursor: progress;
+  }
+  &--icon {
+    flex: 0 0 auto !important;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
+.teacher__actions {
+  flex-wrap: wrap;
+}
+
+.toast--error {
+  background-color: $admin__danger;
+}

@@ -1,0 +1,48 @@
+// Katta noutbuklar va kichik ekranli kompyuterlar (1024px - 1200px)
+@mixin laptop {
+  @media (max-width: 1200px) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (max-width: 850px) {
+    @content;
+  }
+}
+
+@mixin tabletMini {
+  @media (max-width: 768px) {
+    @content;
+  }
+}
+
+@mixin mobile {
+  @media (max-width: 575px) {
+    @content;
+  }
+}
+
+@mixin infinix60 {
+  @media (max-width: 486px) {
+    @content;
+  }
+}
+
+@mixin iphoneX {
+  @media (max-width: 375px) {
+    @content;
+  }
+}
+
+@mixin samsungS20 {
+  @media (max-width: 360px) {
+    @content;
+  }
+}
+
+@mixin iphone5 {
+  @media (max-width: 320px) {
+    @content;
+  }
+}

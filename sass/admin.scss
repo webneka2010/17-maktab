@@ -1,0 +1,17 @@
+// ===== Admin panel stillari =====
+// Saytdagi o'zgaruvchilar va breakpoint mixinlari qayta ishlatiladi
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+  text-decoration: none;
+}
+
+@import './all.block/variables';
+@import './all.block/mixin';
+@import './admin.block/variables';
+@import './admin.block/layout';
+@import './admin.block/components';
+@import './admin.block/pages';
+@import './admin.block/cms';

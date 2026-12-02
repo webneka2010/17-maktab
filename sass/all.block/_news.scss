@@ -1,0 +1,105 @@
+.Bg-news {
+  margin-top: 100px;
+  @include tablet {
+    margin-top: 70px;
+  }
+  @include mobile {
+    margin-top: 60px;
+  }
+}
+
+.news {
+  width: 100%;
+  &__title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    column-gap: 80px;
+    @include tablet {
+      column-gap: 50px;
+    }
+    @include mobile {
+      column-gap: 20px;
+    }
+    &__span {
+      width: 100px;
+      height: 3px;
+      background-color: rgb(210, 205, 40);
+      @include tablet {
+        width: 70px;
+      }
+      @include mobile {
+        width: 50px;
+        height: 2px;
+      }
+    }
+    &__text {
+      color: $text__color;
+      font-size: 50px;
+      white-space: nowrap;
+      @include tablet {
+        font-size: 42px;
+      }
+      @include mobile {
+        font-size: 30px;
+      }
+      @include iphone5 {
+        font-size: 24px;
+      }
+    }
+  }
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 60px;
+    text-align: start;
+    @include mobile {
+      grid-template-columns: 1fr;
+      margin-top: 35px;
+      gap: 15px;
+    }
+  }
+  &__card {
+    padding: 25px;
+    border: 2px solid $text__color;
+    border-radius: 10px;
+    transition: 0.4s;
+    @include mobile {
+      padding: 18px;
+    }
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: -2px 9px 18px 1px rgba(0, 0, 0, 0.3);
+    }
+    &__date {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 8px;
+      background-color: $text__color;
+      color: $color__white;
+      font-size: 14px;
+    }
+    &__title {
+      margin-top: 15px;
+      font-size: 24px;
+      color: $text__color;
+      overflow-wrap: anywhere;
+      @include mobile {
+        font-size: 20px;
+      }
+    }
+    &__text {
+      margin-top: 10px;
+      font-size: 17px;
+      line-height: 1.45;
+      color: $text__color;
+      opacity: 0.85;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+      @include mobile {
+        font-size: 16px;
+      }
+    }
+  }
+}

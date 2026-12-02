@@ -1,0 +1,229 @@
+footer {
+  background-color: #0f1b4d;
+  margin-top: 100px;
+  padding-bottom: 30px;
+  @include tablet {
+    margin-top: 70px;
+  }
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 30px;
+  @include tablet {
+    row-gap: 10px;
+  }
+  @include mobile {
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+  &__info {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    max-width: 350px;
+    width: 100%;
+    text-align: start;
+    @include laptop {
+      max-width: 300px;
+    }
+    // planshetda logo bloki tepada to'liq kenglikda, ostida 2 ta ustun
+    @include tablet {
+      max-width: 100%;
+      align-items: center;
+      text-align: center;
+    }
+    &__img {
+      max-width: 200px;
+      width: 100%;
+      @include tablet {
+        max-width: 210px;
+      }
+      @include iphone5 {
+        max-width: 180px;
+      }
+    }
+    &__text {
+      padding-top: 20px;
+      padding-bottom: 30px;
+      font-size: 23px;
+      color: $color__white;
+      opacity: 60%;
+      @include laptop {
+        font-size: 20px;
+      }
+      @include tablet {
+        padding-bottom: 20px;
+        max-width: 450px;
+      }
+      @include mobile {
+        font-size: 18px;
+      }
+    }
+    &__icons {
+      max-width: 50px;
+      width: 100%;
+      cursor: pointer;
+      transition: 0.4s;
+      @include laptop {
+        max-width: 43px;
+      }
+      @include mobile {
+        max-width: 40px;
+      }
+    }
+    &__icons:hover {
+      transform: translateY(-4px);
+    }
+  }
+  &__info2 {
+    margin-top: 30px;
+    max-width: 200px;
+    width: 100%;
+    text-align: start;
+    @include laptop {
+      max-width: 180px;
+    }
+    @include tablet {
+      margin-left: auto;
+    }
+    @include mobile {
+      display: none;
+    }
+    &__title {
+      color: #f5b82e;
+      font-size: 35px;
+      @include laptop {
+        font-size: 28px;
+      }
+    }
+    &__items {
+      color: $color__white;
+      font-size: 26px;
+      opacity: 70%;
+      @include laptop {
+        font-size: 20px;
+      }
+    }
+    &__items:hover {
+      color: #f5b82e;
+    }
+  }
+  &__info3 {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-direction: column;
+    row-gap: 10px;
+    text-align: start;
+    margin-top: 30px;
+    @include tablet {
+      margin-right: auto;
+    }
+    @include mobile {
+      margin-right: 0;
+    }
+    &__title {
+      color: #f5b82e;
+      font-size: 30px;
+      @include laptop {
+        font-size: 28px;
+      }
+      @include mobile {
+        align-self: center;
+        font-size: 27px;
+      }
+    }
+    &__img {
+      max-width: 70px;
+      width: 100%;
+      flex-shrink: 0;
+      @include laptop {
+        max-width: 60px;
+      }
+      @include mobile {
+        max-width: 55px;
+      }
+    }
+    &__span {
+      color: #8f99cc;
+      font-size: 20px;
+      @include laptop {
+        font-size: 17px;
+      }
+    }
+    &__title2 {
+      color: $color__white;
+      font-size: 23px;
+      opacity: 70%;
+      @include laptop {
+        font-size: 19px;
+      }
+      @include iphone5 {
+        font-size: 17px;
+      }
+    }
+  }
+  &__menu {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    row-gap: 12px;
+  }
+}
+
+.keraksiz {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  column-gap: 10px;
+}
+
+.keraksiz3 {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 15px;
+  row-gap: 10px;
+  @include tablet {
+    justify-content: center;
+  }
+  @include mobile {
+    column-gap: 20px;
+  }
+}
+
+// Chiziq va "Created by" endi absolute emas, oddiy oqimda turadi
+// (oldin top: px bilan qotirilgani uchun har xil ekranda matn ustiga tushib qolardi)
+.footer__span10 {
+  display: block;
+  width: 100%;
+  height: 2px;
+  margin-top: 40px;
+  background-color: #f5b82e;
+  @include mobile {
+    margin-top: 30px;
+  }
+}
+
+.nekruz {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  font-style: italic;
+  font-size: 30px;
+  color: #f5b82e;
+  @include laptop {
+    font-size: 25px;
+  }
+  @include mobile {
+    text-align: center;
+    font-size: 21px;
+  }
+}
+
+.nekruz1 {
+  color: #f5b82e;
+}
